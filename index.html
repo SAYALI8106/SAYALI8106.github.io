@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sayali Gayke</title>
+    <meta
+      name="claude:search"
+      content="Personal portfolio website of Sayali Gayke, a computer engineering student. Visitors can read about education, experience, projects and skills, and open a photo gallery of achievements. Clean academic style with light and dark mode."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #222;
+        --mute: #5c5c5c;
+        --line: #e4e4e4;
+        --card: #f7f7f7;
+        --link: #1772d0;
+      }
+      body.dark {
+        --bg: #14161a;
+        --fg: #e6e6e6;
+        --mute: #a7abb3;
+        --line: #2c3038;
+        --card: #1c1f25;
+        --link: #6fb3ff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          15px/1.6 Lato,
+          Verdana,
+          sans-serif;
+      }
+      main {
+        max-width: 900px;
+        width: 90%;
+        margin: auto;
+        padding: 32px 0;
+      }
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+      a:hover {
+        color: #f09228;
+      }
+      h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 400;
+      }
+      h2 {
+        font-weight: 400;
+        font-size: 23px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 4px;
+        margin: 36px 0 14px;
+      }
+      h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .mute {
+        color: var(--mute);
+      }
+      .btn {
+        display: inline-block;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--fg);
+        border-radius: 20px;
+        padding: 5px 15px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .btn.active {
+        border-color: var(--link);
+        color: var(--link);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      #theme {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+      }
+      .hero {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+      }
+      .hero img {
+        width: 230px;
+        height: 230px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: none;
+      }
+      .item {
+        margin-bottom: 18px;
+      }
+      .head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      ul {
+        margin: 6px 0;
+        padding-left: 20px;
+      }
+      .news {
+        max-height: 200px;
+        overflow: auto;
+      }
+      .news div {
+        display: flex;
+        gap: 16px;
+        padding: 3px 0;
+      }
+      .news b {
+        flex: none;
+        width: 72px;
+      }
+      .project {
+        background: var(--card);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-top: 12px;
+      }
+      .awards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 18px;
+      }
+      .award {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .award > div {
+        padding: 10px 14px 14px;
+      }
+      .cover {
+        display: block;
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        cursor: zoom-in;
+      }
+      .thumbs {
+        display: flex;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .thumbs img {
+        width: 58px;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 4px;
+        cursor: zoom-in;
+      }
+      .thumbs button,
+      .open {
+        border: 0;
+        background: none;
+        padding: 0;
+      }
+      .open {
+        display: block;
+        width: 100%;
+      }
+      #box {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 3;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+      }
+      #box.show {
+        display: flex;
+      }
+      #box img {
+        max-width: 100%;
+        max-height: 82vh;
+      }
+      #box p {
+        color: #fff;
+        margin: 0;
+        text-align: center;
+      }
+      @media (max-width: 640px) {
+        .hero {
+          flex-direction: column-reverse;
+          text-align: center;
+        }
+        .hero .row {
+          justify-content: center;
+        }
+        .hero img {
+          width: 180px;
+          height: 180px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="btn" id="theme">Dark mode</button>
+    <main>
+      <header class="hero">
+        <div>
+          <h1>Sayali Gayke</h1>
+          <p class="mute">sayaligayke810@gmail.com</p>
+          <p>
+            Hi! I'm pursuing a B.Tech in Computer Engineering at MKSSS's Cummins
+            College of Engineering for Women, Pune, after completing a Diploma
+            in Information Technology at Government Polytechnic, Chh.
+            Sambhajinagar.
+          </p>
+          <p>
+            I enjoy building full-stack web applications and AI-powered tools,
+            and I contribute to open source.
+          </p>
+          <div class="row">
+            <a class="btn" href="mailto:sayaligayke810@gmail.com">Email</a>
+            <a
+              class="btn"
+              href="https://www.linkedin.com/in/sayaligayke810/"
+              target="_blank"
+              rel="noopener"
+              >LinkedIn</a
+            >
+            <a
+              class="btn"
+              href="https://github.com/SAYALI8106"
+              target="_blank"
+              rel="noopener"
+              >GitHub</a
+            >
+          </div>
+        </div>
+        <img src="images/profile.jpg" alt="Sayali Gayke" />
+      </header>
+
+      <h2>News</h2>
+      <div class="news">
+        <div>
+          <b>Aug '26</b
+          ><span
+            >Started B.Tech in Computer Engineering at Cummins College,
+            Pune.</span
+          >
+        </div>
+        <div>
+          <b>Jul '26</b
+          ><span>Completed Diploma in Information Technology with 96.58%.</span>
+        </div>
+        <div>
+          <b>May '26</b
+          ><span
+            >Began contributing to GirlScript Summer of Code (GSSoC'26).</span
+          >
+        </div>
+        <div>
+          <b>Feb '26</b
+          ><span
+            >Secured second rank at InnoSpark, a state-level project
+            competition.</span
+          >
+        </div>
+        <div>
+          <b>Dec '25</b
+          ><span
+            >Joined VSTECH Solutions as a Full Stack Development Intern.</span
+          >
+        </div>
+      </div>
+
+      <h2>Education</h2>
+      <div class="item">
+        <div class="head">
+          <h3>MKSSS's Cummins College of Engineering for Women, Pune</h3>
+          <span class="mute">Aug 2026 – Present</span>
+        </div>
+        B.Tech in Computer Engineering · CGPA 8.9/10
+      </div>
+      <div class="item">
+        <div class="head">
+          <h3>Government Polytechnic, Chh. Sambhajinagar</h3>
+          <span class="mute">Jul 2023 – Jul 2026</span>
+        </div>
+        Diploma in Information Technology · 96.58%
+      </div>
+
+      <h2>Experience</h2>
+      <div class="item">
+        <div class="head">
+          <h3>
+            Open Source Contributor · GirlScript Summer of Code (GSSoC'26)
+          </h3>
+          <span class="mute">May 2026 – Aug 2026</span>
+        </div>
+        <ul>
+          <li>Secured Global Rank #122 (Top 1%) among 47,924 participants.</li>
+          <li>Contributed 137 merged pull requests across 4 repositories.</li>
+          <li>
+            Collaborated through issue tracking, code reviews and community
+            contributions.
+          </li>
+        </ul>
+      </div>
+      <div class="item">
+        <div class="head">
+          <h3>Full Stack Development Intern · VSTECH Solutions</h3>
+          <span class="mute">Dec 2025 – Mar 2026</span>
+        </div>
+        <ul>
+          <li>
+            Worked on frontend and backend tasks in full-stack web development.
+          </li>
+          <li>
+            Integrated APIs and database functionality to support application
+            workflows.
+          </li>
+          <li>
+            Debugged issues and improved features using Git-based development
+            practices.
+          </li>
+        </ul>
+      </div>
+
+      <h2>Projects</h2>
+      <div class="row" id="tabs">
+        <button class="btn active" data-f="all">All</button>
+        <button class="btn" data-f="web">Full Stack</button>
+        <button class="btn" data-f="ai">AI</button>
+      </div>
+      <article class="project" data-type="web">
+        <h3>Culinaria</h3>
+        <em class="mute"
+          >React, JavaScript, Node.js, Express.js, Prisma, PostgreSQL, Tailwind
+          CSS</em
+        >
+        <ul>
+          <li>Full-stack recipe management application.</li>
+          <li>
+            Search, filtering and sorting by cuisine, category and preparation
+            time.
+          </li>
+          <li>
+            User authentication, role-based access, favourites, ratings and
+            reviews.
+          </li>
+        </ul>
+      </article>
+      <article class="project" data-type="web">
+        <h3>LiveCodeShare</h3>
+        <em class="mute"
+          >JavaScript, Node.js, Express.js, MongoDB, Socket.IO</em
+        >
+        <ul>
+          <li>
+            Real-time code sharing and communication for coding interviews.
+          </li>
+          <li>User authentication, task creation and syntax highlighting.</li>
+          <li>Live chat and code updates between users with Socket.IO.</li>
+        </ul>
+      </article>
+      <article class="project" data-type="ai">
+        <h3>AiText</h3>
+        <em class="mute"
+          >JavaScript, React, Tailwind CSS, Browser Extension APIs, AI APIs</em
+        >
+        <ul>
+          <li>
+            Browser extension that uses AI to process selected text on webpages.
+          </li>
+          <li>
+            Grammar correction, rephrasing, summarization and explanation.
+          </li>
+          <li>Supports Gemini, OpenAI, Claude and DeepSeek.</li>
+        </ul>
+      </article>
+
+      <h2>Achievements</h2>
+      <p class="mute">Select a photo to view it full size.</p>
+      <div class="awards">
+        <article class="award">
+          <button class="open">
+            <img
+              class="cover"
+              src="images/wings-trophy.jpg"
+              alt="WINGS 2026"
+            />
+          </button>
+          <div>
+            <h3>Dr. Fix It – Runner-up</h3>
+            National-level coding &amp; debugging competition, WINGS 2026,
+            Government College of Engineering, Chh. Sambhajinagar.
+            <div class="thumbs">
+              <button>
+                <img
+                  src="images/wings-stage.jpg"
+                  alt="WINGS 2026"
+                /></button
+              ><button>
+                <img
+                  src="images/wings-banner.jpg"
+                  alt="WINGS 2026"
+                />
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="award">
+          <button class="open">
+            <img
+              class="cover"
+              src="images/innospark.jpg"
+              alt="InnoSpark 2026"
+            />
+          </button>
+          <div>
+            <h3>InnoSpark 2026 – 2nd Place</h3>
+            State-level project competition, Government Polytechnic, Chh.
+            Sambhajinagar · 27 Feb 2026.
+            <div class="thumbs">
+              <button>
+                <img
+                  src="images/innospark-certificate.jpg"
+                  alt="InnoSpark 2026"
+                />
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="award">
+          <button class="open">
+            <img
+              class="cover"
+              src="images/takshyantra.jpg"
+              alt="Takshyantra 2026"
+            />
+          </button>
+          <div>
+            <h3>Takshyantra 2026 – 2nd Place</h3>
+            State-level project competition, Shreeyash College of Engineering
+            &amp; Technology.
+          </div>
+        </article>
+        <article class="award">
+          <button class="open">
+            <img
+              class="cover"
+              src="images/topper-group.jpg"
+              alt="Academic Topper Award"
+            />
+          </button>
+          <div>
+            <h3>Rank 1 – Diploma Academic Topper</h3>
+            Felicitated by the Department of Information Technology, Government
+            Polytechnic.
+            <div class="thumbs">
+              <button>
+                <img
+                  src="images/topper-felicitation.jpg"
+                  alt="Academic Topper Award"
+                />
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <h2>Leadership</h2>
+      <p>
+        <b>Class Representative</b> – coordinated communication between students
+        and faculty.
+      </p>
+
+      <h2>Technical Skills</h2>
+      <p>
+        <b>Languages:</b> Java, JavaScript, Python, C<br />
+        <b>Web:</b> HTML, CSS, React.js, Tailwind CSS, Node.js, Express.js<br />
+        <b>Databases:</b> MySQL, PostgreSQL, MongoDB<br />
+        <b>ORM/ODM:</b> Prisma, Mongoose<br />
+        <b>Tools:</b> VS Code, Git, GitHub, Postman<br />
+        <b>Core subjects:</b> Data Structures &amp; Algorithms, OOP, DBMS,
+        Operating Systems
+      </p>
+    </main>
+
+    <div id="box" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <img id="big" src="data:," alt="" />
+      <p id="cap"></p>
+      <button class="btn" id="close">Close</button>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      function setTheme(d) {
+        document.body.classList.toggle('dark', d);
+        $('theme').textContent = d ? 'Light mode' : 'Dark mode';
+      }
+      try {
+        setTheme(localStorage.getItem('theme') === 'dark');
+      } catch (e) {}
+      $('theme').onclick = () => {
+        const d = !document.body.classList.contains('dark');
+        setTheme(d);
+        try {
+          localStorage.setItem('theme', d ? 'dark' : 'light');
+        } catch (e) {}
+      };
+      $('tabs').onclick = (e) => {
+        const f = e.target.dataset.f;
+        if (!f) return;
+        document
+          .querySelectorAll('#tabs .btn')
+          .forEach((b) => b.classList.toggle('active', b === e.target));
+        document
+          .querySelectorAll('.project')
+          .forEach((p) => (p.hidden = f !== 'all' && p.dataset.type !== f));
+      };
+      document.querySelector('.awards').onclick = (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        const i = b.querySelector('img');
+        $('big').src = i.src;
+        $('big').alt = $('cap').textContent = i.alt;
+        $('box').classList.add('show');
+        $('close').focus();
+      };
+      const shut = () => $('box').classList.remove('show');
+      $('box').onclick = (e) => {
+        if (e.target.id !== 'big') shut();
+      };
+      addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') shut();
+      });
+    </script>
+  </body>
+</html>
